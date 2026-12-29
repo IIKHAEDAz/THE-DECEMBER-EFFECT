@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE DECEMBER EFFECT — เมื่อธันวาพาเรามาพบกัน</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond + Anuphan + IBM Plex Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tone.js for Mr. Snow Christmas Bell Chime -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+
+  <!-- Tailwind Custom Theme Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', '"Anuphan"', 'Georgia', 'serif'],
+            serifThai: ['"Anuphan"', '"IBM Plex Sans Thai"', 'sans-serif'],
+            sans: ['"IBM Plex Sans Thai"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            midnight: {
+              800: '#24272c',
+              850: '#1c1f24',
+              900: '#15171a',
+              950: '#0f1012',
+            },
+            pine: {
+              700: '#314039',
+              800: '#25312c',
+              900: '#1b2420',
+              950: '#131917',
+            },
+            velvet: {
+              700: '#642c37',
+              800: '#4e1f29',
+              900: '#38151d',
+              950: '#220c11',
+            },
+            cream: {
+              50: '#fafaf8',
+              100: '#f4f3ef',
+              200: '#eae7e0',
+            },
+            gold: {
+              100: '#ece5d8',
+              200: '#d0bfa6',
+              300: '#bda88b',
+              400: '#9e896c',
+              500: '#7e6c53',
+              600: '#5e503d',
+            },
+          },
+          boxShadow: {
+            luxury: '0 24px 60px -24px rgba(15, 16, 18, 0.28)',
+            softLight: '0 10px 30px -18px rgba(15, 16, 18, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styling & Motion Tokens -->
+  <style>
+    html, body {
+      overflow-x: hidden;
+    }
+    body {
+      font-family: "IBM Plex Sans Thai", system-ui, -apple-system, sans-serif;
+      background-color: #f4f3ef;
+      color: #15171a;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .font-serifThai {
+      font-family: "Anuphan", "IBM Plex Sans Thai", sans-serif;
+      letter-spacing: -0.015em;
+    }
+    .font-display {
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes twinkleDot {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    .twinkle-dot {
+      animation: twinkleDot 3s ease-in-out infinite;
+    }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-enter {
+      animation: pageEnter 0.35s ease-out;
+    }
+    @keyframes snowRingPulse {
+      0% { opacity: 0.85; transform: scale(0.8); }
+      100% { opacity: 0; transform: scale(1.38); }
+    }
+    .snow-ring-active {
+      animation: snowRingPulse 0.9s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-cream-100 text-midnight-900 antialiased selection:bg-midnight-950 selection:text-cream-50 min-h-screen flex flex-col">
+
+  <!-- ==================== GLOBAL TOAST NOTIFICATION ==================== -->
+  <div
+    id="toastContainer"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2.5 max-w-[90vw] sm:max-w-sm pointer-events-none"
+  ></div>
+
+  <!-- ==================== STICKY TOP NAVIGATION BAR ==================== -->
+  <header
+    id="navbar"
+    class="sticky top-0 inset-x-0 z-50 border-b border-black/10 bg-cream-50/90 backdrop-blur-xl"
+  >
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
+      <!-- Brand Wordmark -->
+      <button
+        type="button"
+        data-page-target="home"
+        class="page-nav-trigger flex items-center gap-3 group shrink-0 text-left focus:outline-none"
+      >
+        <span class="w-8 h-8 rounded-full border border-midnight-950 bg-midnight-950 text-cream-50 flex items-center justify-center group-hover:bg-gold-500 group-hover:border-gold-500 transition">
+          <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 7.2c-1.1-1.9-4.1-1.7-4.8.4-.7 2.2 1.7 4 4.8 6.4 3.1-2.4 5.5-4.2 4.8-6.4-.7-2.1-3.7-2.3-4.8-.4z" fill="currentColor" stroke="none"></path>
+            <path d="M12 14v7m0-3h3m-3 2h2"></path>
+          </svg>
+        </span>
+        <div class="leading-tight">
+          <div class="font-display font-semibold tracking-[0.18em] text-midnight-950 text-sm sm:text-base">
+            THE DECEMBER EFFECT
+          </div>
+          <div class="text-[10px] tracking-[0.12em] text-[#6b7078] hidden sm:block">
+            เมื่อธันวาพาเรามาพบกัน
+          </div>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-medium tracking-wide" aria-label="เมนูหลัก">
+        <button type="button" data-page-target="home" class="page-nav-btn px-4 py-2 rounded-full transition">หน้าแรก</button>
+        <button type="button" data-page-target="concept" class="page-nav-btn px-4 py-2 rounded-full transition">คอนเซปต์</button>
+        <button type="button" data-page-target="systems" class="page-nav-btn px-4 py-2 rounded-full transition">ระบบกุญแจ</button>
+        <button type="button" data-page-target="locations" class="page-nav-btn px-4 py-2 rounded-full transition">สถานที่ &amp; วิลล่า</button>
+        <button type="button" data-page-target="mr-snow" class="page-nav-btn px-4 py-2 rounded-full transition">Mr. Snow</button>
+        <button type="button" data-page-target="community" class="page-nav-btn px-4 py-2 rounded-full transition">จดหมายลับ</button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-black/15 bg-white/70 text-midnight-900 text-[10px] font-semibold tracking-[0.18em] uppercase">
+          <span class="w-1.5 h-1.5 rounded-full bg-velvet-700 twinkle-dot"></span>
+          <span>DEC · 21 DAYS</span>
+        </span>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="เปิดเมนูนำทาง"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-black/15 bg-white text-midnight-950 hover:bg-midnight-950 hover:text-white transition"
+        >
+          <svg id="hamburgerIcon" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="closeMenuIcon" viewBox="0 0 24 24" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-black/10 bg-cream-50/98 backdrop-blur-2xl">
+      <div class="px-4 py-3 flex flex-col gap-1 text-sm font-medium">
+        <button type="button" data-page-target="home" class="mobile-page-btn text-left px-4 py-2.5 rounded-xl transition">หน้าแรก</button>
+        <button type="button" data-page-target="concept" class="mobile-page-btn text-left px-4 py-2.5 rounded-xl transition">คอนเซปต์ &amp; กติกาเหล็ก</button>
+        <button type="button" data-page-target="systems" class="mobile-page-btn text-left px-4 py-2.5 rounded-xl transition">ระบบกุญแจ &amp; คืนสำคัญ</button>
+        <button type="button" data-page-target="locations" class="mobile-page-btn text-left px-4 py-2.5 rounded-xl transition">สถานที่ &amp; พูลวิลล่าทั้ง 3 หลัง</button>
+        <button type="button" data-page-target="mr-snow" class="mobile-page-btn text-left px-4 py-2.5 rounded-xl transition">พิธีกร MR. SNOW</button>
+        <button type="button" data-page-target="community" class="mobile-page-btn text-left px-4 py-2.5 rounded-xl transition">กระแสผู้ชม &amp; จดหมายลับ</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN MULTI-PAGE VIEWPORT ==================== -->
+  <main class="flex-1 flex flex-col">
+
+    <!-- ==================== PAGE 1: HOME (FULL-BLEED ARCHITECTURAL HERO + FROSTED GLASS) ==================== -->
+    <section
+      id="page-home"
+      data-page="home"
+      class="page-view relative flex-1 lg:min-h-[calc(100vh-72px)] overflow-hidden bg-midnight-950 flex flex-col justify-end"
+    >
+      <!-- Responsive Image Stage: full 16:9 poster on mobile, full-bleed background on desktop -->
+      <div class="pointer-events-none relative w-full aspect-[16/9] sm:aspect-[16/8.5] lg:aspect-auto lg:absolute lg:inset-0 lg:h-full z-0 bg-midnight-950 overflow-hidden">
+        <img
+          id="heroBgRomance"
+          src="https://s.showimg.link/xDU8MXQLy1Gt.webp"
+          alt="Alpine Winter Romance"
+          class="hero-bg-img absolute inset-0 w-full h-full object-contain lg:object-cover object-center transition-opacity duration-700 opacity-100"
+          onerror="this.onerror=null; this.src='https://placehold.co/1600x900/220c11/ece5d8?text=Alpine+Winter+Romance';"
+        />
+        <img
+          id="heroBgRidge"
+          src="https://s.showimg.link/YI2HeGTiLRER.webp"
+          alt="The Noël Ridge"
+          class="hero-bg-img absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
+          onerror="this.onerror=null; this.src='https://placehold.co/1600x900/15171a/d0bfa6?text=The+Noel+Ridge';"
+        />
+        <img
+          id="heroBgChalet"
+          src="https://s.showimg.link/7Eoi1ehAjG7x.webp"
+          alt="Alpine Chalet Retreat"
+          class="hero-bg-img absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
+          onerror="this.onerror=null; this.src='https://placehold.co/1600x900/1c1f24/d0bfa6?text=Alpine+Chalet+Retreat';"
+        />
+        <img
+          id="heroBgVilla"
+          src="https://s.showimg.link/SkrwlTAdTJiT.webp"
+          alt="The Noël Privé"
+          class="hero-bg-img absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 opacity-0"
+          onerror="this.onerror=null; this.src='https://placehold.co/1600x900/1b2420/ece5d8?text=The+Noel+Prive';"
+        />
+        <!-- Clean Bottom-Only Scrim so the poster title stays completely unobstructed -->
+        <div class="absolute inset-0 bg-gradient-to-t from-midnight-950 via-transparent to-transparent lg:from-midnight-950/75 lg:via-midnight-950/15 lg:to-transparent"></div>
+      </div>
+
+      <!-- Subtle Falling Snow Canvas -->
+      <canvas id="snowCanvas" class="pointer-events-none absolute inset-0 w-full h-full z-10"></canvas>
+
+      <!-- Bottom Spacer + Action Pills + Floating Glass Bento Dock -->
+      <div class="relative z-20 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-6 lg:pt-80 pb-6 sm:pb-8 flex flex-col gap-4 sm:gap-5">
+
+        <!-- Clean Pill CTAs above the bottom dock (keeps poster center unobstructed) -->
+        <div class="grid grid-cols-1 sm:flex sm:flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+          <button
+            type="button"
+            data-page-target="concept"
+            class="page-nav-trigger inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-full bg-white text-midnight-950 lg:bg-midnight-950/90 lg:text-cream-50 hover:bg-gold-200 lg:hover:bg-pine-800 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium shadow-luxury transition"
+          >
+            <span>อ่านคอนเซปต์ &amp; กติกา</span>
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg>
+          </button>
+          <button
+            type="button"
+            data-page-target="locations"
+            class="page-nav-trigger inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/15 lg:bg-white/90 backdrop-blur-md border border-white/25 lg:border-white text-cream-50 lg:text-midnight-950 hover:bg-white/25 lg:hover:bg-white text-xs sm:text-sm font-medium shadow-luxury transition"
+          >
+            <span class="w-6 h-6 rounded-full bg-white/15 lg:bg-midnight-950/10 flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-3 h-3" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </span>
+            <span>ชมบ้านพัก &amp; 3 วิลล่า</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+
+          <!-- Bottom-Left: Featured Location Switcher Card -->
+          <div class="lg:col-span-5 rounded-[22px] sm:rounded-[26px] bg-white/95 lg:bg-white/90 backdrop-blur-xl border border-white shadow-luxury p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
+            <div class="w-full sm:w-36 aspect-[16/9] sm:aspect-[4/3] rounded-[16px] sm:rounded-[18px] overflow-hidden shrink-0 bg-midnight-950">
+              <img
+                id="heroThumbImg"
+                src="https://s.showimg.link/xDU8MXQLy1Gt.webp"
+                alt="ภาพตัวอย่างสถานที่"
+                class="w-full h-full object-cover transition duration-500"
+                onerror="this.onerror=null; this.src='https://placehold.co/400x300/220c11/ece5d8?text=Winter+Romance';"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0 flex flex-col justify-between self-stretch py-0.5">
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-semibold tracking-[0.18em] uppercase text-[#5c626b]">
+                  <span id="heroCardTag">Season Mood</span>
+                  <span id="heroCardIndex">01 / 04</span>
+                </div>
+                <div id="heroCardTitle" class="font-display text-2xl font-semibold text-midnight-950 leading-tight mt-1 truncate">
+                  Winter Romance
+                </div>
+                <p id="heroCardDesc" class="text-xs text-[#434952] mt-1 line-clamp-2">
+                  21 วันแห่งการค้นหาความรักโดยปราศจากป้ายราคาและสถานะทางสังคม
+                </p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 mt-3">
+                <button
+                  type="button"
+                  data-page-target="locations"
+                  class="page-nav-trigger text-[11px] font-semibold text-midnight-950 hover:text-gold-500 transition inline-flex items-center gap-1"
+                >
+                  <span>ดูรายละเอียด</span>
+                  <span>→</span>
+                </button>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    id="heroPrevBtn"
+                    aria-label="สถานที่ก่อนหน้า"
+                    class="w-7 h-7 rounded-full border border-black/15 bg-white hover:bg-midnight-950 hover:text-white flex items-center justify-center text-xs transition"
+                  >←</button>
+                  <button
+                    type="button"
+                    id="heroNextBtn"
+                    aria-label="สถานที่ถัดไป"
+                    class="w-7 h-7 rounded-full bg-midnight-950 text-white hover:bg-pine-800 flex items-center justify-center text-xs transition"
+                  >→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom-Center: Frosted Glass Stats Pill -->
+          <div class="lg:col-span-4 rounded-[22px] sm:rounded-[26px] bg-white/90 lg:bg-white/85 backdrop-blur-xl border border-white shadow-luxury px-4 sm:px-6 py-4 sm:py-5 grid grid-cols-3 gap-2 items-center text-center">
+            <div>
+              <div class="font-display text-2xl sm:text-4xl font-semibold text-midnight-950 leading-none">21</div>
+              <div class="text-[11px] text-[#434952] mt-1.5 font-medium">วันถ่ายทำ</div>
+            </div>
+            <div class="border-x border-black/10">
+              <div class="font-display text-2xl sm:text-4xl font-semibold text-midnight-950 leading-none">20</div>
+              <div class="text-[11px] text-[#434952] mt-1.5 font-medium">ผู้เข้าร่วม</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-4xl font-semibold text-midnight-950 leading-none">03</div>
+              <div class="text-[11px] text-[#434952] mt-1.5 font-medium">พูลวิลล่า</div>
+            </div>
+          </div>
+
+          <!-- Bottom-Right: Dark Glass Quick Card (Mr. Snow) -->
+          <button
+            type="button"
+            data-page-target="mr-snow"
+            class="page-nav-trigger lg:col-span-3 rounded-[22px] sm:rounded-[26px] bg-white/10 lg:bg-midnight-950/90 hover:bg-white/15 lg:hover:bg-midnight-950 backdrop-blur-xl border border-white/20 shadow-luxury p-3.5 sm:p-4 text-left text-cream-50 flex items-center gap-3.5 group transition"
+          >
+            <div class="w-16 h-16 rounded-[16px] overflow-hidden shrink-0 border border-white/15 bg-black">
+              <img
+                src="https://s.showimg.link/7FHrwvEfSlfW.webp"
+                alt="MR. SNOW"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                onerror="this.onerror=null; this.src='https://placehold.co/200x200/220c11/d0bfa6?text=MR.SNOW';"
+              />
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="text-[10px] font-semibold tracking-[0.2em] uppercase text-gold-200">Host AI · 360°</div>
+              <div class="font-display text-xl font-semibold text-white leading-tight mt-0.5">MR. SNOW</div>
+              <div class="text-[11px] text-[#cbd0d8] mt-0.5 truncate">ลองกดไฟ LED 7 สี &amp; กระดิ่ง →</div>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: CONCEPT & IRONCLAD RULES ==================== -->
+    <section
+      id="page-concept"
+      data-page="concept"
+      class="page-view hidden flex-1 bg-cream-100 text-midnight-900 pb-14 relative overflow-hidden"
+    >
+      <!-- Top Architectural Image Hero Banner -->
+      <div class="relative w-full overflow-hidden bg-midnight-950 text-cream-50">
+        <img
+          src="https://s.showimg.link/A9k3yGrLe028.webp"
+          alt="Alpine Noël Retreat"
+          class="absolute inset-0 w-full h-full object-cover object-center opacity-50 scale-[1.02]"
+          onerror="this.onerror=null; this.src='https://placehold.co/1600x600/15171a/d0bfa6?text=Concept+and+Rules';"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-midnight-950/92 via-midnight-950/75 to-midnight-950/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-midnight-950 via-transparent to-midnight-950/30"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2.5 text-[10px] font-semibold tracking-[0.28em] uppercase text-gold-200 mb-3">
+              <span class="w-6 h-px bg-gold-200"></span>
+              <span>Chapter 01 · Concept &amp; Rules</span>
+            </div>
+            <h2 class="font-serifThai text-3xl sm:text-5xl font-medium text-white leading-tight tracking-tight">
+              เดิมพันความรัก <span class="text-gold-200 font-normal">ไร้ป้ายราคา</span>
+            </h2>
+            <p class="mt-3.5 text-sm sm:text-[15px] text-[#d6dae0] leading-relaxed font-light">
+              เรียลลิตี้หาคู่สไตล์เกาหลีระดับไฮเอนด์ ผสานจิตวิทยาความสัมพันธ์และการทดลองทางสังคม
+              ทุกคนต้องใช้ชีวิตในบ้านพักหลัก <strong class="text-white font-medium">The Noël Ridge</strong> แบบคนธรรมดา ทำอาหาร ซักผ้า และรับผิดชอบงานบ้านเท่าเทียมกัน
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <div class="hidden sm:flex items-center gap-5 px-5 py-3 rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 text-center">
+              <div>
+                <div class="font-display text-xl font-semibold text-white leading-none">21</div>
+                <div class="text-[10px] text-[#c2c8d1] mt-1 tracking-wider uppercase">Days</div>
+              </div>
+              <div class="w-px h-7 bg-white/15"></div>
+              <div>
+                <div class="font-display text-xl font-semibold text-white leading-none">20</div>
+                <div class="text-[10px] text-[#c2c8d1] mt-1 tracking-wider uppercase">Cast</div>
+              </div>
+              <div class="w-px h-7 bg-white/15"></div>
+              <div>
+                <div class="font-display text-xl font-semibold text-gold-200 leading-none">0</div>
+                <div class="text-[10px] text-[#c2c8d1] mt-1 tracking-wider uppercase">Elimination</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              data-page-target="systems"
+              class="page-nav-trigger px-5 py-3 rounded-full bg-cream-50 text-midnight-950 hover:bg-gold-200 text-xs font-semibold tracking-[0.12em] uppercase transition shrink-0 shadow-luxury"
+            >
+              ระบบกุญแจ →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Balanced Grid -->
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <!-- Left: Glass-over-Photo Stakes Card -->
+          <div class="lg:col-span-5 relative rounded-[26px] overflow-hidden bg-midnight-950 text-cream-50 p-7 sm:p-9 shadow-luxury flex flex-col justify-between min-h-[380px]">
+            <img
+              src="https://s.showimg.link/00h1eSg3JIU2.webp"
+              alt="The Noël Ridge Chalet"
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-35"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x900/15171a/d0bfa6?text=The+Stakes';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-b from-midnight-950/75 via-midnight-950/82 to-midnight-950/95"></div>
+
+            <div class="relative z-10">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] font-semibold tracking-[0.22em] uppercase text-gold-200 mb-5">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-200"></span>
+                <span>The Stakes</span>
+              </div>
+              <h3 class="font-serifThai text-2xl sm:text-[26px] font-medium text-white leading-snug">
+                รู้แค่ “ชื่อ” และ “สายตา”<br/>จนกว่าจะได้ขึ้นวิลล่าด้วยกัน
+              </h3>
+            </div>
+
+            <ul class="relative z-10 mt-8 space-y-3 text-sm text-[#e0e4ea] leading-relaxed">
+              <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10">
+                <span class="font-display text-lg font-semibold text-gold-200 leading-none mt-0.5 shrink-0 w-6">01</span>
+                <span>ใน <strong class="text-white font-medium">The Noël Ridge</strong> ทุกคนปิดตายอายุ อาชีพ ตำแหน่ง และฐานะไว้ทั้งหมด</span>
+              </li>
+              <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10">
+                <span class="font-display text-lg font-semibold text-gold-200 leading-none mt-0.5 shrink-0 w-6">02</span>
+                <span>ปลดล็อกให้ถาม–ตอบความลับแบบสองต่อสองเฉพาะคู่ที่ใจตรงกันและได้พัก <strong class="text-white font-medium">The Noël Privé</strong> 1 คืนเต็ม</span>
+              </li>
+              <li class="flex items-start gap-3.5 p-3.5 rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/10">
+                <span class="font-display text-lg font-semibold text-gold-200 leading-none mt-0.5 shrink-0 w-6">03</span>
+                <span>เปิดเผยความจริงต่อหน้าทุกคนพร้อมกันใน <strong class="text-gold-200 font-medium">วันที่ 19</strong> และตัดสินครั้งสุดท้ายใน <strong class="text-gold-200 font-medium">วันที่ 21</strong></span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right: 4 Editorial Rule Cards with Watermark Numerals -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <article class="group relative overflow-hidden rounded-[24px] p-7 border border-black/8 bg-white shadow-softLight hover:shadow-luxury hover:-translate-y-0.5 transition duration-300 flex flex-col justify-between">
+              <span class="pointer-events-none select-none absolute -right-2 -top-4 font-display text-[92px] font-semibold leading-none text-gold-400/12 group-hover:text-gold-400/20 transition">01</span>
+              <div>
+                <div class="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.22em] text-gold-500 uppercase mb-4">
+                  <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                  <span>Rule · 01</span>
+                </div>
+                <h3 class="font-serifThai text-lg font-semibold text-midnight-950 mb-2.5">ตัวตนในบ้านพักหลัก</h3>
+                <p class="text-sm text-[#4a5058] leading-relaxed">
+                  แนะนำชื่อจริง นามสกุล ชื่อต้น หรือชื่อเล่นได้ตามสะดวก แต่<strong class="text-velvet-800 font-medium">ห้ามถามหรือเปิดเผย</strong>อายุ อาชีพ ตำแหน่ง บริษัท ครอบครัว ฐานะ และความสัมพันธ์ลับเบื้องหลังเด็ดขาด
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-black/6 text-[10px] tracking-[0.14em] uppercase text-[#787e87]">Identity Locked · Ridge</div>
+            </article>
+
+            <article class="group relative overflow-hidden rounded-[24px] p-7 border border-black/8 bg-white shadow-softLight hover:shadow-luxury hover:-translate-y-0.5 transition duration-300 flex flex-col justify-between">
+              <span class="pointer-events-none select-none absolute -right-2 -top-4 font-display text-[92px] font-semibold leading-none text-velvet-700/10 group-hover:text-velvet-700/18 transition">02</span>
+              <div>
+                <div class="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.22em] text-velvet-700 uppercase mb-4">
+                  <span class="w-2 h-2 rounded-full bg-velvet-700"></span>
+                  <span>Rule · 02</span>
+                </div>
+                <h3 class="font-serifThai text-lg font-semibold text-midnight-950 mb-2.5">ความลับสองต่อสองบนวิลล่า</h3>
+                <p class="text-sm text-[#4a5058] leading-relaxed">
+                  เฉพาะคู่ที่ขึ้นพักค้างคืนบน <em class="not-italic font-medium text-midnight-900">The Noël Privé</em> เท่านั้นที่ถามและเปิดเผยความลับต่อกันได้ แต่ต้อง <strong class="text-velvet-800 font-medium">รู้กันแค่สองคน</strong> ห้ามนำไปบอกใครในบ้านหลักจนถึงวันที่ 19
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-black/6 text-[10px] tracking-[0.14em] uppercase text-[#787e87]">Eyes Only · Privé</div>
+            </article>
+
+            <article class="group relative overflow-hidden rounded-[24px] p-7 border border-black/8 bg-white shadow-softLight hover:shadow-luxury hover:-translate-y-0.5 transition duration-300 flex flex-col justify-between">
+              <span class="pointer-events-none select-none absolute -right-2 -top-4 font-display text-[92px] font-semibold leading-none text-pine-700/10 group-hover:text-pine-700/18 transition">03</span>
+              <div>
+                <div class="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.22em] text-pine-700 uppercase mb-4">
+                  <span class="w-2 h-2 rounded-full bg-pine-700"></span>
+                  <span>Rule · 03</span>
+                </div>
+                <h3 class="font-serifThai text-lg font-semibold text-midnight-950 mb-2.5">ตัดขาดโลกภายนอก &amp; ผลประโยชน์</h3>
+                <p class="text-sm text-[#4a5058] leading-relaxed">
+                  ห้ามใช้โทรศัพท์ อินเทอร์เน็ต ห้ามสวมใส่แบรนด์เนมหรือเครื่องประดับที่บ่งบอกฐานะ และห้ามเสนอเงิน งาน การลงทุน หรือผลประโยชน์แลกความสัมพันธ์ ทุกคนต้องช่วยงานบ้านเท่าเทียมกัน
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-black/6 text-[10px] tracking-[0.14em] uppercase text-[#787e87]">No Outside Influence</div>
+            </article>
+
+            <article class="group relative overflow-hidden rounded-[24px] p-7 border border-black/8 bg-white shadow-softLight hover:shadow-luxury hover:-translate-y-0.5 transition duration-300 flex flex-col justify-between">
+              <span class="pointer-events-none select-none absolute -right-2 -top-4 font-display text-[92px] font-semibold leading-none text-[#4c5666]/10 group-hover:text-[#4c5666]/18 transition">04</span>
+              <div>
+                <div class="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.22em] text-[#4c5666] uppercase mb-4">
+                  <span class="w-2 h-2 rounded-full bg-[#4c5666]"></span>
+                  <span>Rule · 04</span>
+                </div>
+                <h3 class="font-serifThai text-lg font-semibold text-midnight-950 mb-2.5">สิทธิ์ในการตัดสินใจอิสระ</h3>
+                <p class="text-sm text-[#4a5058] leading-relaxed">
+                  ทุกคนมีสิทธิ์ตกหลุมรักใครก็ได้โดยไม่จำกัดเพศ สามารถเปลี่ยนคนที่สนใจได้ตลอดรายการ มีสิทธิ์ปฏิเสธการเดต และมีสิทธิ์เดินออกจากรายการในวันสุดท้ายโดยไม่มีคู่
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-black/6 text-[10px] tracking-[0.14em] uppercase text-[#787e87]">All-Gender Freedom</div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Full-Width Bottom Penalty Bar (Velvet Dark Editorial Strip) -->
+        <div class="mt-5 rounded-[24px] bg-gradient-to-r from-velvet-950 via-[#2d1218] to-midnight-950 text-cream-50 p-6 sm:p-7 shadow-luxury border border-white/10">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-5 border-b border-white/10">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#ef5350] shadow-[0_0_12px_#ef5350] animate-pulse"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.22em] text-[#f3b6c3]">Penalty · บทลงโทษเมื่อฝ่าฝืนกติกา</span>
+            </div>
+            <span class="text-[11px] text-[#c7b0b5]">บังคับใช้ทันทีผ่านสัญญาณไฟสีแดงของ Mr. Snow</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+            <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
+              <div class="font-display text-xs font-semibold tracking-[0.2em] text-[#f3b6c3] mb-1.5">LEVEL 01</div>
+              <p class="text-[#e6dadd] leading-relaxed">Mr. Snow เปลี่ยนไฟเป็น <strong class="text-white font-semibold">สีแดง</strong> และประกาศตักเตือนกลาง <em class="not-italic text-white font-medium">The Hearth</em> ทันที</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
+              <div class="font-display text-xs font-semibold tracking-[0.2em] text-[#f3b6c3] mb-1.5">LEVEL 02</div>
+              <p class="text-[#e6dadd] leading-relaxed">ถูกตัดสิทธิ์ชิงกุญแจทองคำ (<strong class="text-white font-medium">Golden Key</strong>) ในรอบถัดไป</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.05] border border-white/10 p-4">
+              <div class="font-display text-xs font-semibold tracking-[0.2em] text-[#f3b6c3] mb-1.5">LEVEL 03</div>
+              <p class="text-[#e6dadd] leading-relaxed">ยึดสิทธิ์ส่งจดหมายลับ <em class="not-italic text-white font-medium">The Secret Letter</em> เป็นเวลา 2 คืน</p>
+            </div>
+            <div class="rounded-2xl bg-white/[0.08] border border-[#ef5350]/35 p-4">
+              <div class="font-display text-xs font-semibold tracking-[0.2em] text-[#ff9b99] mb-1.5">SEVERE</div>
+              <p class="text-[#f4e4e7] leading-relaxed">จงใจแฉความลับจากวิลล่าหรือเสนอผลประโยชน์ ถูก<strong class="text-white font-semibold">ตัดสิทธิ์เลือกคู่ในซองขาว</strong></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: CORE SYSTEMS & KEY NIGHTS ==================== -->
+    <section
+      id="page-systems"
+      data-page="systems"
+      class="page-view hidden flex-1 relative py-12 sm:py-16 bg-gradient-to-b from-midnight-950 via-pine-950 to-midnight-950 text-cream-50 overflow-hidden"
+    >
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <div class="text-[10px] font-semibold tracking-[0.28em] uppercase text-gold-200 mb-3">
+            Chapter 02 · Format &amp; Keys
+          </div>
+          <h2 class="font-serifThai text-3xl sm:text-5xl font-medium text-white leading-snug tracking-tight">
+            กลไกกุมหัวใจ &amp; <span class="text-gold-200 font-normal">คืนสำคัญ</span>
+          </h2>
+          <p class="mt-3 text-sm sm:text-[15px] text-[#c0c6cf]">
+            ระบบหลักที่ขับเคลื่อนความสัมพันธ์ตลอด 21 วัน — จากกุญแจดอกแรก สู่วิลล่าปลดล็อกความลับ และสองซองชี้ชะตา
+          </p>
+        </div>
+
+        <!-- 3 Core Systems -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+          <div class="rounded-2xl p-8 border border-white/12 bg-white/[0.04] backdrop-blur-md flex flex-col">
+            <div class="text-[10px] font-semibold tracking-[0.24em] uppercase text-gold-200 mb-4">System 01</div>
+            <h3 class="font-serifThai text-xl font-medium text-white mb-3">กุญแจหัวใจ (The Heart Key)</h3>
+            <p class="text-sm text-[#c8ced6] leading-relaxed flex-1">
+              ทุกคนได้รับกุญแจสลักชื่อตัวเองคนละ 1 ดอกตั้งแต่วันแรก ต้องพกติดตัวตลอด 21 วัน เปรียบเสมือนหัวใจและคำมั่นสัญญา
+              เพื่อเก็บไว้ใส่ลง <strong class="text-white font-medium">ซองสีทอง</strong> มอบให้คนที่เลือกจริง ๆ ในคืนวันสุดท้าย
+            </p>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs text-gold-200">
+              มอบครั้งแรก: วันที่ 01 → ตัดสิน: วันที่ 21
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-8 border border-[#d8a7b2]/30 bg-velvet-950/60 backdrop-blur-md flex flex-col">
+            <div class="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#e3b5c0] mb-4">System 02</div>
+            <h3 class="font-serifThai text-xl font-medium text-white mb-3">กุญแจวิลล่า (Golden Key)</h3>
+            <p class="text-sm text-[#dfd1d5] leading-relaxed flex-1">
+              คืนเลือกคู่ (วันที่ 5, 10, 15) Mr. Snow เปิดไฟ<strong class="text-[#f0c7d1] font-medium">สีชมพู</strong> ให้เขียนชื่อคนที่อยากขึ้นวิลล่าด้วย ต้องใจตรงกันเท่านั้น (ไม่จำกัดเพศ · สูงสุด 3 คู่ต่อรอบ)
+              เพื่อขึ้นค้างคืน 1 คืน และ<strong class="text-white font-medium">ปลดล็อกถาม–ตอบความลับสองต่อสอง</strong>
+            </p>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs text-[#e3b5c0]">
+              ค้างคืนวันที่ 5, 10, 15 · กลับเช้าวันที่ 6, 11, 16
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-8 border border-white/12 bg-white/[0.04] backdrop-blur-md flex flex-col">
+            <div class="text-[10px] font-semibold tracking-[0.24em] uppercase text-[#9cc2b2] mb-4">System 03</div>
+            <h3 class="font-serifThai text-xl font-medium text-white mb-3">จดหมายลับ &amp; ระบบสองซอง</h3>
+            <p class="text-sm text-[#c8ced6] leading-relaxed flex-1">
+              ทุกคืนเวลา <strong class="text-white font-medium">22:00 น.</strong> (วันที่ 1–17) ส่ง <em class="not-italic font-medium text-white">The Secret Letter</em> แบบนิรนามถึงคนที่สนใจ 1 คน (หรือไม่ส่งก็ได้ ไม่ประกาศจำนวนต่อสาธารณะ)
+              ก่อนปิดเกมด้วย <strong class="text-white font-medium">ซองสีขาว</strong> และ <strong class="text-gold-200 font-medium">ซองสีทอง</strong>
+            </p>
+            <div class="mt-6 pt-4 border-t border-white/10 text-xs text-[#9cc2b2]">
+              จดหมายลับ: คืน 1–17 · สองซอง: วันที่ 18 &amp; 21
+            </div>
+          </div>
+        </div>
+
+        <!-- Key Format Nights Ribbon -->
+        <div class="rounded-2xl border border-white/12 bg-white/[0.03] p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <h3 class="text-[11px] font-semibold tracking-[0.22em] uppercase text-gold-200">
+              หมุดหมายสำคัญของรายการ (Key Format Nights)
+            </h3>
+            <button
+              type="button"
+              data-page-target="locations"
+              class="page-nav-trigger text-xs font-medium text-cream-50 hover:text-gold-200 self-start sm:self-auto transition"
+            >
+              สถานที่ &amp; วิลล่า →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div class="rounded-xl border border-white/10 p-4 bg-white/[0.03]">
+              <div class="text-[10px] font-semibold text-gold-200 tracking-[0.2em]">DAY 01</div>
+              <div class="text-sm font-medium text-white mt-1.5">ก้าวแรก &amp; กุญแจหัวใจ</div>
+              <p class="text-xs text-[#b8c0cc] mt-1">วางนามบัตรลงกล่องปิดตาย รับกุญแจประจำตัวดอกแรก</p>
+            </div>
+            <div class="rounded-xl border border-[#d8a7b2]/35 p-4 bg-velvet-950/45">
+              <div class="text-[10px] font-semibold text-[#e3b5c0] tracking-[0.2em]">NIGHT 05 · 10 · 15</div>
+              <div class="text-sm font-medium text-white mt-1.5">คืน Golden Key</div>
+              <p class="text-xs text-[#d7c2c7] mt-1">สูงสุด 3 คู่ขึ้นวิลล่า ค้าง 1 คืน ปลดล็อกความลับ 2 ต่อ 2</p>
+            </div>
+            <div class="rounded-xl border border-white/15 p-4 bg-white/[0.05]">
+              <div class="text-[10px] font-semibold text-white tracking-[0.2em]">DAY 18</div>
+              <div class="text-sm font-medium text-white mt-1.5">ซองสีขาว</div>
+              <p class="text-xs text-[#c2c9d2] mt-1">เลือกด้วยหัวใจก่อนเปิดเผยตัวตนทั้งบ้าน</p>
+            </div>
+            <div class="rounded-xl border border-gold-200/35 p-4 bg-white/[0.03]">
+              <div class="text-[10px] font-semibold text-gold-200 tracking-[0.2em]">DAY 19</div>
+              <div class="text-sm font-medium text-white mt-1.5">Identity Reveal</div>
+              <p class="text-xs text-[#d4cdc2] mt-1">เปิดเผยอายุ อาชีพ ฐานะ และเบื้องหลังกลางโต๊ะยาว</p>
+            </div>
+            <div class="rounded-xl border border-gold-200/60 p-4 bg-gold-200/12">
+              <div class="text-[10px] font-semibold text-gold-100 tracking-[0.2em]">DAY 21</div>
+              <div class="text-sm font-medium text-white mt-1.5">ซองสีทอง (Final)</div>
+              <p class="text-xs text-[#ece4d7] mt-1">บรรจุกุญแจหัวใจส่งมอบให้คนที่เลือกจริง ๆ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: LOCATIONS & 3 VILLAS ==================== -->
+    <section
+      id="page-locations"
+      data-page="locations"
+      class="page-view hidden flex-1 bg-cream-100 text-midnight-950 py-12 sm:py-16 relative overflow-hidden"
+    >
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-black/10 mb-8">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2.5 text-[10px] font-semibold tracking-[0.26em] uppercase text-pine-700 mb-3">
+              <span class="w-6 h-px bg-pine-700"></span>
+              <span>Chapter 03 · Filming Locations</span>
+            </div>
+            <h2 class="font-serifThai text-3xl sm:text-5xl font-medium text-midnight-950 leading-snug tracking-tight">
+              หุบเขาหิมะ <span class="text-gold-500 font-normal">สองโลกที่แตกต่าง</span>
+            </h2>
+            <p class="mt-2 text-sm sm:text-[15px] text-[#4a5058]">
+              เลือกสลับแท็บเพื่อชมบ้านพักหลักเชิงเขา <em class="not-italic font-medium text-midnight-900">The Noël Ridge</em> หรือพูลวิลล่าส่วนตัวบนสันเขาทั้ง 3 หลัง
+            </p>
+          </div>
+
+          <div class="inline-flex p-1 rounded-full border border-black/15 bg-white self-start lg:self-auto overflow-x-auto no-scrollbar max-w-full" role="tablist" aria-label="เลือกดูโซนสถานที่">
+            <button type="button" data-guide-tab="ridge" class="guide-tab-btn shrink-0 px-5 py-2 rounded-full text-xs font-semibold tracking-[0.12em] uppercase transition bg-midnight-950 text-cream-50">
+              01 · The Ridge
+            </button>
+            <button type="button" data-guide-tab="prive" class="guide-tab-btn shrink-0 px-5 py-2 rounded-full text-xs font-semibold tracking-[0.12em] uppercase transition text-[#5d636c] hover:text-midnight-950">
+              02 · Privé (3 วิลล่า)
+            </button>
+          </div>
+        </div>
+
+        <!-- ZONE 01: The Noël Ridge -->
+        <div id="zoneRidgePanel" class="page-enter">
+          <div class="rounded-2xl bg-white border border-black/10 p-6 sm:p-8 shadow-softLight">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-black/10">
+              <div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full border border-black/15 text-gold-500 text-[10px] font-semibold tracking-[0.18em] uppercase mb-2.5">
+                  Alpine Luxury Chalet · 20 คน
+                </span>
+                <h3 class="font-display text-3xl sm:text-4xl font-semibold text-midnight-950">The Noël Ridge</h3>
+                <p class="text-sm text-[#525861] mt-1">บ้านพักหลักเชิงเขา · กล้องจับ 24 ชม. พร้อมไมค์ติดตัว · <strong class="text-midnight-950 font-medium">ห้ามเปิดเผยความลับ</strong></p>
+              </div>
+              <div class="flex flex-wrap gap-2 text-[11px] font-medium tracking-wider">
+                <span class="px-3.5 py-2 rounded-full bg-cream-100 border border-black/10 text-midnight-900">CAM · 24 ชั่วโมง</span>
+                <span class="px-3.5 py-2 rounded-full bg-velvet-900 text-cream-50">LOCKED · ปิดตายความลับ</span>
+              </div>
+            </div>
+
+            <!-- Lookbook Gallery Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-8">
+              <figure class="rounded-xl overflow-hidden border border-black/10 bg-cream-100">
+                <img src="https://s.showimg.link/YI2HeGTiLRER.webp" alt="The Noël Ridge Exterior" class="w-full aspect-[16/10] object-cover hover:scale-105 transition duration-700" onerror="this.onerror=null; this.src='https://placehold.co/640x400/15171a/d0bfa6?text=Ridge+Exterior';" />
+                <figcaption class="px-3 py-2 text-[10px] tracking-[0.14em] uppercase text-[#525861] bg-cream-50 border-t border-black/5">Exterior · Ridge &amp; Mountain Road</figcaption>
+              </figure>
+              <figure class="rounded-xl overflow-hidden border border-black/10 bg-cream-100">
+                <img src="https://s.showimg.link/xctRFJ1JjYqE.webp" alt="The Hearth Living Room" class="w-full aspect-[16/10] object-cover hover:scale-105 transition duration-700" onerror="this.onerror=null; this.src='https://placehold.co/640x400/25312c/ece5d8?text=The+Hearth';" />
+                <figcaption class="px-3 py-2 text-[10px] tracking-[0.14em] uppercase text-[#525861] bg-cream-50 border-t border-black/5">The Hearth · Fireplace</figcaption>
+              </figure>
+              <figure class="rounded-xl overflow-hidden border border-black/10 bg-cream-100">
+                <img src="https://s.showimg.link/rQx4L3RhB7J6.webp" alt="Shared Dormitory" class="w-full aspect-[16/10] object-cover hover:scale-105 transition duration-700" onerror="this.onerror=null; this.src='https://placehold.co/640x400/24272c/d0bfa6?text=Dormitory';" />
+                <figcaption class="px-3 py-2 text-[10px] tracking-[0.14em] uppercase text-[#525861] bg-cream-50 border-t border-black/5">Dormitory · Alpine View</figcaption>
+              </figure>
+              <figure class="rounded-xl overflow-hidden border border-black/10 bg-cream-100">
+                <img src="https://s.showimg.link/eQ73vP48m7HU.webp" alt="The Long Table Dining Room" class="w-full aspect-[16/10] object-cover hover:scale-105 transition duration-700" onerror="this.onerror=null; this.src='https://placehold.co/640x400/38151d/ece5d8?text=Long+Table';" />
+                <figcaption class="px-3 py-2 text-[10px] tracking-[0.14em] uppercase text-[#525861] bg-cream-50 border-t border-black/5">The Long Table · Dining</figcaption>
+              </figure>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="border-t-2 border-t-midnight-950 pt-4">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#4d5561] mb-3">พื้นที่พักอาศัย</div>
+                <ul class="space-y-3 text-sm">
+                  <li><div class="font-medium text-midnight-950">Men's Dormitory</div><div class="text-xs text-[#666d76]">ห้องนอนรวมชาย 12 เตียง</div></li>
+                  <li><div class="font-medium text-midnight-950">Women's Dormitory</div><div class="text-xs text-[#666d76]">ห้องนอนรวมหญิง 12 เตียง</div></li>
+                  <li><div class="font-medium text-midnight-950">Laundry Room</div><div class="text-xs text-[#666d76]">ห้องซักผ้าเองส่วนกลาง</div></li>
+                </ul>
+              </div>
+
+              <div class="border-t-2 border-t-gold-400 pt-4">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-500 mb-3">ส่วนกลางหลัก</div>
+                <ul class="space-y-2.5 text-sm">
+                  <li><div class="font-medium text-midnight-950">The Hearth</div><div class="text-xs text-[#666d76]">เตาผิง ต้นคริสต์มาส &amp; ที่ตั้ง Mr. Snow</div></li>
+                  <li><div class="font-medium text-midnight-950">Common Kitchen</div><div class="text-xs text-[#666d76]">ครัวรวม ไร้เชฟและแม่บ้าน</div></li>
+                  <li><div class="font-medium text-midnight-950">The Long Table</div><div class="text-xs text-[#666d76]">โต๊ะยาว 24 ที่นั่ง &amp; เวทีวันที่ 19</div></li>
+                  <li><div class="font-medium text-midnight-950">Morning Brew</div><div class="text-xs text-[#666d76]">มุมกาแฟ ชา และช็อกโกแลตร้อน</div></li>
+                  <li><div class="font-medium text-midnight-950">The Glass Garden</div><div class="text-xs text-[#666d76]">เรือนกระจกกลางหิมะ คุยส่วนตัว</div></li>
+                </ul>
+              </div>
+
+              <div class="border-t-2 border-t-pine-700 pt-4">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-pine-700 mb-3">สันทนาการ &amp; กลางแจ้ง</div>
+                <ul class="space-y-2.5 text-sm">
+                  <li><span class="font-medium text-midnight-950">Winter Cinema</span><span class="block text-xs text-[#666d76]">ห้องดูหนังส่วนตัวรวม</span></li>
+                  <li><span class="font-medium text-midnight-950">Activity &amp; Games Room</span><span class="block text-xs text-[#666d76]">ห้องเกมและโต๊ะพูล</span></li>
+                  <li><span class="font-medium text-midnight-950">Fitness Room</span><span class="block text-xs text-[#666d76]">ห้องออกกำลังกายวิวหิมะ</span></li>
+                  <li><span class="font-medium text-midnight-950">Thermal Pool</span><span class="block text-xs text-[#666d76]">สระว่ายน้ำอุ่นกลางแจ้ง</span></li>
+                  <li><span class="font-medium text-midnight-950">Fire Pit Terrace &amp; Snow Garden</span><span class="block text-xs text-[#666d76]">ลานกองไฟและสวนหิมะ</span></li>
+                </ul>
+              </div>
+
+              <div class="border-t-2 border-t-velvet-700 pt-4">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-velvet-700 mb-3">พื้นที่พิเศษ &amp; มุมอับกล้อง</div>
+                <ul class="space-y-3 text-sm">
+                  <li><div class="font-medium text-midnight-950">Confessional Room (ห้องดำ)</div><div class="text-xs text-[#666d76]">ห้องกระจกทึบแสงสลัว ระบายความในใจ (ห้ามหลุดสปอยล์ความลับ)</div></li>
+                  <li><div class="font-medium text-midnight-950">Blind Spots</div><div class="text-xs text-[#666d76]">Shared Bathrooms แยกชาย/หญิง ปลอดกล้อง, มุมมืดของ Snow Garden และช่วงถอดไมค์ก่อนนอน</div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZONE 02: The Noël Privé (3 Villas) -->
+        <div id="zonePrivePanel" class="hidden page-enter">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <article class="rounded-2xl bg-cream-50 border border-black/10 p-7 text-midnight-950 flex flex-col justify-between shadow-softLight">
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <span class="text-[10px] font-semibold tracking-[0.24em] text-gold-500">VILLA 01</span>
+                  <span class="text-xs font-medium text-[#616770] flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-white border border-black/25"></span>กุหลาบขาว</span>
+                </div>
+                <div class="w-full aspect-[16/10] rounded-xl overflow-hidden border border-black/10 mb-5 bg-cream-100">
+                  <img src="https://s.showimg.link/us9PGDygS6y2.webp" alt="Villa 01 BLANCHE" class="w-full h-full object-cover hover:scale-105 transition duration-700" onerror="this.onerror=null; this.src='https://placehold.co/640x400/eae7e0/5e503d?text=VILLA+01+BLANCHE';" />
+                </div>
+                <h4 class="font-display text-4xl font-semibold text-midnight-950 tracking-[0.06em]">BLANCHE</h4>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-gold-500 mt-1 mb-4">ขาวงาช้าง – ทองแชมเปญ</p>
+                <p class="text-sm text-[#4a5058] leading-relaxed mb-6">
+                  ธีมแห่ง <strong class="text-midnight-950 font-medium">เวลา ความบริสุทธิ์ และความจริงใจ</strong> ดินเนอร์แสงเทียน ทำอาหารเช้าด้วยกัน แช่น้ำอุ่น และเขียนจดหมายถึงอนาคต
+                </p>
+              </div>
+              <div class="border-t border-black/10 pt-4">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-500">ภารกิจพิเศษประจำวิลล่า</div>
+                <div class="text-sm font-semibold text-midnight-950 mt-1">The Gift of Time</div>
+                <p class="text-xs text-[#616770] mt-0.5">แบ่งเวลาจำลอง 12 ชม. เมื่อมีงานด่วนแทรก</p>
+              </div>
+            </article>
+
+            <article class="rounded-2xl bg-midnight-950 border border-white/10 text-cream-50 p-7 flex flex-col justify-between shadow-luxury">
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <span class="text-[10px] font-semibold tracking-[0.24em] text-gold-200">VILLA 02</span>
+                  <span class="text-xs font-medium text-[#b8bec7] flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-white/20 border border-white/50"></span>กุหลาบดำ</span>
+                </div>
+                <div class="w-full aspect-[16/10] rounded-xl overflow-hidden border border-white/15 mb-5 bg-black">
+                  <img src="https://s.showimg.link/EsdjZMKzBdC1.webp" alt="Villa 02 NOIR" class="w-full h-full object-cover hover:scale-105 transition duration-700" onerror="this.onerror=null; this.src='https://placehold.co/640x400/0f1012/d0bfa6?text=VILLA+02+NOIR';" />
+                </div>
+                <h4 class="font-display text-4xl font-semibold text-white tracking-[0.06em]">NOIR</h4>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-gold-200 mt-1 mb-4">ดำ – ไม้เข้ม – ทองรมควัน</p>
+                <p class="text-sm text-[#c8ced6] leading-relaxed mb-6">
+                  ธีมแห่ง <strong class="text-white font-medium">ความลับ อำนาจ ความไว้วางใจ และการควบคุม</strong> พร้อม Private Cocktail Night ดินเนอร์ส่วนตัว และเกมคำถามเปิดใจ
+                </p>
+              </div>
+              <div class="border-t border-white/12 pt-4">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-200">ภารกิจพิเศษประจำวิลล่า</div>
+                <div class="text-sm font-semibold text-white mt-1">The Power Game</div>
+                <p class="text-xs text-[#aeb5c0] mt-0.5">สลับบทบาทผู้มีอำนาจตัดสินใจกับผู้ถือข้อมูลลับ</p>
+              </div>
+            </article>
+
+            <article class="rounded-2xl bg-velvet-950 border border-white/10 text-cream-50 p-7 flex flex-col justify-between shadow-luxury">
+              <div>
+                <div class="flex items-center justify-between mb-5">
+                  <span class="text-[10px] font-semibold tracking-[0.24em] text-[#e1b1bc]">VILLA 03</span>
+                  <span class="text-xs font-medium text-[#d7bec4] flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-velvet-700 border border-[#e1b1bc]"></span>กุหลาบแดง</span>
+                </div>
+                <div class="w-full aspect-[16/10] rounded-xl overflow-hidden border border-white/15 mb-5 bg-velvet-900">
+                  <img src="https://s.showimg.link/mNq805OLVRBB.webp" alt="Villa 03 ROUGE" class="w-full h-full object-cover hover:scale-105 transition duration-700" onerror="this.onerror=null; this.src='https://placehold.co/640x400/38151d/e1b1bc?text=VILLA+03+ROUGE';" />
+                </div>
+                <h4 class="font-display text-4xl font-semibold text-white tracking-[0.06em]">ROUGE</h4>
+                <p class="text-[10px] uppercase tracking-[0.2em] text-[#e1b1bc] mt-1 mb-4">แดงเบอร์กันดี – มะฮอกกานี – ทอง</p>
+                <p class="text-sm text-[#e1d2d6] leading-relaxed mb-6">
+                  ธีมแห่ง <strong class="text-white font-medium">ความปรารถนา การให้ ผลประโยชน์ และความรัก</strong> Romantic Dinner โรงหนังส่วนตัว ซาวน่า จากุซซี่ และแลกของขวัญ
+                </p>
+              </div>
+              <div class="border-t border-white/12 pt-4">
+                <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#e1b1bc]">ภารกิจพิเศษประจำวิลล่า</div>
+                <div class="text-sm font-semibold text-white mt-1">The Price of Love</div>
+                <p class="text-xs text-[#d6bfc5] mt-0.5">บริหารเหรียญจำลองและเผชิญข้อเสนอแลกอำนาจตัดสินใจทั้งหมด</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="mt-6 rounded-2xl bg-white border border-black/10 px-6 py-4">
+            <div class="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5d636c] mb-2.5">สิ่งอำนวยความสะดวกครบครันทั้ง 3 วิลล่า</div>
+            <div class="flex flex-wrap gap-2 text-xs text-[#2d3238]">
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Master Suite</span>
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Guest Bedroom</span>
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Private Living / Kitchen / Dining</span>
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Walk-in Dressing Room</span>
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Private Heated Infinity Pool</span>
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Outdoor Jacuzzi</span>
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Private Sauna &amp; Spa</span>
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Private Cinema</span>
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Private Cocktail Bar</span>
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Moonlight Terrace</span>
+              <span class="px-3 py-1 rounded-full bg-cream-100 border border-black/10">Private Snow Garden</span>
+            </div>
+          </div>
+
+          <!-- Extra Editorial Lookbook Strip -->
+          <div class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <figure class="rounded-2xl overflow-hidden border border-black/10 bg-white shadow-softLight">
+              <img src="https://s.showimg.link/SkrwlTAdTJiT.webp" alt="The Noël Privé — Alpine Villa Retreat" class="w-full aspect-[16/9] object-cover hover:scale-105 transition duration-700" onerror="this.onerror=null; this.src='https://placehold.co/800x450/1b2420/ece5d8?text=The+Noel+Prive';" />
+              <figcaption class="px-4 py-2.5 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#525861] bg-cream-50 border-t border-black/5">The Noël Privé · Alpine Villa Retreat</figcaption>
+            </figure>
+            <figure class="rounded-2xl overflow-hidden border border-black/10 bg-white shadow-softLight">
+              <img src="https://s.showimg.link/A9k3yGrLe028.webp" alt="The December Effect — Alpine Noël Retreat" class="w-full aspect-[16/9] object-cover hover:scale-105 transition duration-700" onerror="this.onerror=null; this.src='https://placehold.co/800x450/15171a/d0bfa6?text=Alpine+Noel+Retreat';" />
+              <figcaption class="px-4 py-2.5 text-[10px] font-semibold tracking-[0.16em] uppercase text-[#525861] bg-cream-50 border-t border-black/5">The December Effect · Alpine Noël Retreat</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: MR. SNOW INTERACTIVE HOST ==================== -->
+    <section
+      id="page-mr-snow"
+      data-page="mr-snow"
+      class="page-view hidden flex-1 relative py-12 sm:py-16 bg-gradient-to-b from-velvet-950 via-[#1d0e13] to-midnight-950 text-cream-50 overflow-hidden"
+    >
+      <!-- Subtle Velvet Backdrop Texture -->
+      <div class="pointer-events-none absolute inset-0 z-0">
+        <img
+          src="https://s.showimg.link/d6m9RYSC3SU6.webp"
+          alt=""
+          aria-hidden="true"
+          class="w-full h-full object-cover opacity-20 mix-blend-screen"
+          onerror="this.style.display='none'"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-velvet-950/85 via-[#1d0e13]/75 to-midnight-950"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-white/12 mb-10">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2.5 text-[10px] font-semibold tracking-[0.26em] uppercase text-gold-200 mb-3">
+              <span class="w-6 h-px bg-gold-200"></span>
+              <span>Chapter 04 · The Voice of December</span>
+            </div>
+            <h2 class="font-serifThai text-3xl sm:text-5xl font-medium text-white leading-snug tracking-tight">
+              พิธีกรประจำบ้าน <span class="font-display text-gold-200 italic font-medium">MR. SNOW</span>
+            </h2>
+            <p class="mt-2.5 text-sm sm:text-[15px] text-[#d4ccd0] leading-relaxed">
+              ลำโพงอัจฉริยะรอบทิศทาง 360° สูง 40 ซม. ตั้งอยู่บนโต๊ะกลางห้อง <em class="not-italic text-white font-medium">The Hearth</em> ไร้ทีมงานปรากฏตัวหน้ากล้อง
+              ทุกครั้งก่อนประกาศจะมีเสียงกระดิ่ง 3 ครั้งพร้อมไฟ LED เปลี่ยนสีตามสถานการณ์
+            </p>
+          </div>
+
+          <button
+            id="soundToggleBtn"
+            type="button"
+            class="self-start md:self-auto inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-white/25 bg-white/10 hover:bg-white/20 backdrop-blur-md text-xs font-medium text-white transition shrink-0"
+          >
+            <span id="soundDot" class="w-2 h-2 rounded-full bg-white/40"></span>
+            <span id="soundText">เปิดเสียงกระดิ่ง</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Left: Interactive Visual Stage -->
+          <div class="lg:col-span-5 flex flex-col items-center">
+            <div class="relative w-full max-w-xs sm:max-w-sm aspect-square rounded-[24px] sm:rounded-[28px] border border-white/15 bg-black/35 backdrop-blur-xl flex items-center justify-center p-5 sm:p-6 overflow-hidden shadow-luxury">
+              <div id="snowAmbientGlow" class="pointer-events-none absolute w-48 h-48 sm:w-56 sm:h-56 rounded-full blur-[90px] opacity-35 transition-colors duration-500" style="background-color:#f8fafc;"></div>
+              <div id="snowLedPulseRing" class="pointer-events-none absolute w-48 h-48 sm:w-56 sm:h-56 rounded-full border-2 opacity-0"></div>
+
+              <!-- Real Photo with LED glow border -->
+              <img
+                id="mrSnowPhoto"
+                src="https://s.showimg.link/7FHrwvEfSlfW.webp"
+                alt="MR. SNOW ลำโพงตุ๊กตาหิมะประจำรายการ"
+                class="relative z-10 w-full max-w-[230px] sm:max-w-[256px] aspect-square rounded-2xl object-cover border-2 transition-all duration-500"
+                style="border-color: #f8fafc; box-shadow: 0 0 28px -6px #f8fafc;"
+                onerror="this.classList.add('hidden'); document.getElementById('mrSnowFallbackSvg').classList.remove('hidden');"
+              />
+
+              <!-- Inline SVG Fallback -->
+              <svg id="mrSnowFallbackSvg" viewBox="0 0 220 240" class="hidden relative z-10 w-52 h-56" fill="none" aria-hidden="true">
+                <ellipse id="snowSvgFloor" cx="110" cy="212" rx="68" ry="12" fill="rgba(255,255,255,0.12)" />
+                <ellipse id="snowSvgBaseLed" cx="110" cy="204" rx="52" ry="9" stroke="#f8fafc" stroke-width="3.5" fill="#15171a" />
+                <circle cx="110" cy="154" r="46" fill="#f3f1ec" />
+                <circle cx="110" cy="144" r="4" fill="#15171a" />
+                <circle cx="110" cy="158" r="4" fill="#15171a" />
+                <circle cx="110" cy="172" r="4" fill="#15171a" />
+                <path d="M76 112 C90 124, 130 124, 144 112 L148 128 C130 138, 90 138, 72 128 Z" fill="#642c37" />
+                <path d="M126 125 L140 125 L146 164 L132 164 Z" fill="#4e1f29" />
+                <circle cx="110" cy="84" r="32" fill="#faf9f6" />
+                <circle id="snowSvgEyeL" cx="98" cy="80" r="5" fill="#f8fafc" />
+                <circle id="snowSvgEyeR" cx="122" cy="80" r="5" fill="#f8fafc" />
+                <polygon points="110,87 132,93 110,97" fill="#d97724" />
+                <rect x="74" y="54" width="72" height="7" rx="3.5" fill="#15171a" />
+                <rect x="86" y="20" width="48" height="36" rx="4" fill="#15171a" />
+                <rect x="86" y="45" width="48" height="9" fill="#642c37" />
+              </svg>
+
+              <div id="snowBaseFloorGlow" class="pointer-events-none absolute bottom-5 w-44 h-3 rounded-full blur-md opacity-60 transition-colors duration-500" style="background-color:#f8fafc;"></div>
+            </div>
+
+            <div class="mt-4 text-center">
+              <div id="snowLedStatusName" class="text-sm font-semibold text-white">ไฟสีขาว · ประกาศทั่วไป</div>
+              <div id="snowLedStatusSub" class="text-xs text-[#b8bec7] mt-0.5">ปลุกและต้อนรับผู้เข้าแข่งขันทุกเช้า</div>
+            </div>
+          </div>
+
+          <!-- Right: 7 LED Status Buttons + Voice Samples -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div>
+              <div class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold-200 mb-3">
+                ทดลองกดเปลี่ยนไฟ LED แสดงสถานะทั้ง 7 สี
+              </div>
+              <div id="ledButtonsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5"></div>
+            </div>
+
+            <div class="rounded-2xl border border-white/15 bg-white/[0.05] backdrop-blur-md p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <div class="text-[10px] font-semibold tracking-[0.22em] uppercase text-gold-200">
+                  ตัวอย่างโทนบทพูดของ Mr. Snow
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-quote-key="day1" class="quote-tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition bg-cream-50 text-midnight-950">วันแรก</button>
+                  <button type="button" data-quote-key="villa" class="quote-tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border border-white/15 text-[#c8ced6] hover:border-white/40">คืนเลือกคู่</button>
+                  <button type="button" data-quote-key="mystery" class="quote-tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border border-white/15 text-[#c8ced6] hover:border-white/40">เหตุการณ์ปริศนา</button>
+                </div>
+              </div>
+
+              <blockquote id="mrSnowQuoteText" class="text-sm sm:text-[15px] text-[#f0ecef] leading-relaxed font-light">
+                “สวัสดีครับ คุณคนแปลกหน้าทั้ง 20 คน ยินดีต้อนรับสู่ The December Effect ผมชื่อมิสเตอร์สโนว์ครับ ตลอด 21 วันนี้ ผมจะเป็นผู้ดูแลพวกคุณเอง ผมรู้ว่าพวกคุณทุกคนเป็นใคร มีอะไรอยู่ในครอบครอง และมีอำนาจมากแค่ไหนในโลกภายนอก แต่เสียใจด้วยนะครับ… ที่นี่สิ่งเหล่านั้นไม่มีความหมาย และกรุณาจำไว้ให้ดี ผมอาจเป็นเพียงตุ๊กตาหิมะตัวเล็ก ๆ แต่ผมเก็บความลับเก่งกว่าพวกคุณบางคนเสียอีก”
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: VIEWER BUZZ & SECRET LETTER ==================== -->
+    <section
+      id="page-community"
+      data-page="community"
+      class="page-view hidden flex-1 bg-cream-50 text-midnight-900 py-12 sm:py-16 relative overflow-hidden"
+    >
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left: Live Broadcast Comments -->
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <div class="inline-flex items-center gap-2 text-[10px] font-semibold tracking-[0.24em] uppercase text-velvet-700 mb-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-velvet-700 animate-pulse"></span>
+                  <span>Viewer Buzz · Real-time Mood</span>
+                </div>
+                <h2 class="font-serifThai text-3xl sm:text-4xl font-medium text-midnight-950">กระแสจากห้องส่งออนไลน์</h2>
+              </div>
+
+              <button
+                id="copyHashtagsBtn"
+                type="button"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-midnight-950 text-[11px] font-semibold tracking-[0.12em] uppercase text-midnight-950 hover:bg-midnight-950 hover:text-cream-50 transition"
+              >
+                <span>คัดลอกแฮชแท็ก</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6 text-xs font-medium">
+              <span class="px-3.5 py-1 rounded-full bg-white border border-black/15 text-midnight-950">#TheDecemberEffect</span>
+              <span class="px-3.5 py-1 rounded-full bg-white border border-black/15 text-midnight-950">#เมื่อธันวาพาเรามาพบกัน</span>
+              <span class="px-3.5 py-1 rounded-full bg-white border border-black/15 text-gold-500">#OneWinterChangesEverything</span>
+            </div>
+
+            <div class="rounded-2xl overflow-hidden divide-y divide-black/10 border border-black/10 bg-white shadow-softLight">
+              <div class="p-5 flex items-start gap-4">
+                <div class="w-9 h-9 rounded-full border border-black/15 bg-cream-100 text-midnight-950 flex items-center justify-center text-xs font-semibold shrink-0">S</div>
+                <div>
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="font-semibold text-midnight-950">@SnowDetective_KR</span>
+                    <span class="text-[#787e87]">· เมื่อสักครู่</span>
+                  </div>
+                  <p class="text-sm text-[#3f454e] mt-1 leading-relaxed">
+                    บรรยากาศรอบเตาผิง <em class="not-italic font-medium text-midnight-900">The Hearth</em> คือเดือดมาก ไม่มีใครรู้เบื้องหลังใครเลย แต่มารยาทผู้ดีกับสายตาเชือดเฉือนสุด ๆ
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-5 flex items-start gap-4">
+                <div class="w-9 h-9 rounded-full bg-pine-900 text-cream-50 flex items-center justify-center text-xs font-semibold shrink-0">W</div>
+                <div>
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="font-semibold text-midnight-950">@WinterChalet_TH</span>
+                    <span class="text-[#787e87]">· 2 นาทีที่แล้ว</span>
+                  </div>
+                  <p class="text-sm text-[#3f454e] mt-1 leading-relaxed">
+                    ขอแซว <strong class="font-medium text-midnight-950">Mr. Snow</strong> หน่อย ตุ๊กตาหิมะอะไรเสียงนุ่มแต่ปั่นประสาทเก่งขนาดนี้ แค่เปิดไฟสีม่วงทีทั้งบ้านก็เงียบกริบแล้ว
+                  </p>
+                </div>
+              </div>
+
+              <div class="p-5 flex items-start gap-4">
+                <div class="w-9 h-9 rounded-full bg-velvet-800 text-cream-50 flex items-center justify-center text-xs font-semibold shrink-0">D</div>
+                <div>
+                  <div class="flex items-center gap-2 text-xs">
+                    <span class="font-semibold text-midnight-950">@DecEffectFan</span>
+                    <span class="text-[#787e87]">· 5 นาทีที่แล้ว</span>
+                  </div>
+                  <p class="text-sm text-[#3f454e] mt-1 leading-relaxed">
+                    รอดูคืน Golden Key มาก ว่าคู่แรกจะได้ขึ้นวิลล่าหลังไหน BLANCHE, NOIR หรือ ROUGE
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Anonymous Secret Letter Box -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl bg-midnight-950 text-cream-50 overflow-hidden shadow-luxury">
+              <div class="w-full aspect-[16/9] overflow-hidden border-b border-white/10 bg-velvet-950">
+                <img
+                  src="https://s.showimg.link/K0963AW4qOf5.webp"
+                  alt="The Secret Letter — ซองจดหมายลับและกุญแจหัวใจ"
+                  class="w-full h-full object-cover object-center"
+                  onerror="this.onerror=null; this.src='https://placehold.co/800x450/220c11/d0bfa6?text=The+Secret+Letter';"
+                />
+              </div>
+              <div class="p-7 sm:p-8">
+                <div class="flex items-center justify-between gap-2 pb-5 mb-6 border-b border-white/15">
+                  <div>
+                    <div class="text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-200">22:00 น. · Anonymous Dispatch</div>
+                    <h3 class="font-display text-3xl font-semibold text-white mt-0.5">The Secret Letter</h3>
+                  </div>
+                  <span class="w-10 h-10 rounded-full border border-gold-200/50 text-gold-200 flex items-center justify-center font-display font-semibold text-xl">D</span>
+                </div>
+
+                <form id="secretLetterForm" class="space-y-4">
+                  <div>
+                    <label for="letterRecipient" class="block text-[11px] tracking-[0.12em] uppercase text-gold-200 mb-1.5">ส่งจดหมายลับนิรนามถึง</label>
+                    <input
+                      id="letterRecipient"
+                      type="text"
+                      maxlength="40"
+                      placeholder="พิมพ์ชื่อผู้รับ..."
+                      class="w-full rounded-xl bg-white/[0.06] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-[#868d98] focus:outline-none focus:border-gold-200"
+                    />
+                  </div>
+
+                  <div>
+                    <label for="letterMessage" class="block text-[11px] tracking-[0.12em] uppercase text-gold-200 mb-1.5">ข้อความสั้น ๆ (ไม่ลงชื่อ)</label>
+                    <textarea
+                      id="letterMessage"
+                      rows="4"
+                      maxlength="220"
+                      placeholder="เช่น คืนนี้อากาศหนาวมาก ขอบคุณที่ยิ้มให้ตอนอยู่ในห้องนั่งเล่น..."
+                      class="w-full rounded-xl bg-white/[0.06] border border-white/15 px-3.5 py-2.5 text-sm text-white placeholder:text-[#868d98] focus:outline-none focus:border-gold-200 resize-none"
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="w-full py-3.5 rounded-full bg-cream-50 hover:bg-gold-200 text-midnight-950 text-xs font-semibold tracking-[0.16em] uppercase transition"
+                  >
+                    ปิดผนึกและส่งจดหมายลับ
+                  </button>
+
+                  <p class="text-[11px] text-[#9299a3] text-center">
+                    *โหมดจำลองบนหน้าเว็บเท่านั้น ข้อความไม่ถูกส่งออกไปยังโลกภายนอก
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== COMPACT FOOTER ==================== -->
+  <footer class="bg-cream-50 border-t border-black/10 py-4 px-4 sm:px-6 lg:px-8 text-xs text-[#666d76]">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <div>
+        <span class="font-display tracking-[0.18em] text-midnight-950 font-semibold text-sm mr-2">THE DECEMBER EFFECT</span>
+        <span>เมื่อธันวาพาเรามาพบกัน · One Winter Changes Everything.</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] text-[#787e87]">
+        <span>21 วัน 20 คืน</span>
+        <span>•</span>
+        <span>3 พูลวิลล่าส่วนตัว</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const HERO_SLIDES = [
+        {
+          id: 'heroBgRomance',
+          tag: 'Season Mood',
+          index: '01 / 04',
+          title: 'Winter Romance',
+          desc: '21 วันแห่งการค้นหาความรักโดยปราศจากป้ายราคาและสถานะทางสังคม',
+          img: 'https://s.showimg.link/xDU8MXQLy1Gt.webp',
+        },
+        {
+          id: 'heroBgRidge',
+          tag: 'Featured Zone',
+          index: '02 / 04',
+          title: 'The Noël Ridge',
+          desc: 'บ้านพักหลักเชิงเขา ปิดตายอายุ อาชีพ และฐานะ กล้องจับ 24 ชม.',
+          img: 'https://s.showimg.link/YI2HeGTiLRER.webp',
+        },
+        {
+          id: 'heroBgChalet',
+          tag: 'Alpine Chalet',
+          index: '03 / 04',
+          title: 'Chalet Retreat',
+          desc: 'บรรยากาศบ้านพักฤดูหนาวท่ามกลางหุบเขาหิมะและป่าสนอันเงียบสงบ',
+          img: 'https://s.showimg.link/7Eoi1ehAjG7x.webp',
+        },
+        {
+          id: 'heroBgVilla',
+          tag: 'Private Villas',
+          index: '04 / 04',
+          title: 'The Noël Privé',
+          desc: '3 พูลวิลล่าส่วนตัว (BLANCHE · NOIR · ROUGE) ปลดล็อกความลับ 2 ต่อ 2',
+          img: 'https://s.showimg.link/SkrwlTAdTJiT.webp',
+        },
+      ];
+
+      const MR_SNOW_LEDS = [
+        {
+          key: 'white',
+          label: 'สีขาว',
+          title: 'ประกาศทั่วไป',
+          sub: 'ปลุกและต้อนรับผู้เข้าแข่งขันทุกเช้า',
+          hex: '#f8fafc',
+          sample: '“กริ๊ง… กริ๊ง… กริ๊ง… อรุณสวัสดิ์ครับทุกท่าน ขอให้วันนี้เป็นวันที่อบอุ่นกว่าหิมะด้านนอกนะครับ”',
+        },
+        {
+          key: 'blue',
+          label: 'สีฟ้า',
+          title: 'เรียกรวมตัว',
+          sub: 'ขอให้ทุกคนมารวมตัวที่ The Hearth',
+          hex: '#60a5fa',
+          sample: '“กริ๊ง… กริ๊ง… กริ๊ง… ขอเชิญผู้เข้าแข่งขันทุกท่านมารวมตัวกันที่โต๊ะกลางห้อง The Hearth ในขณะนี้ครับ”',
+        },
+        {
+          key: 'gold',
+          label: 'สีทอง',
+          title: 'ภารกิจ & รางวัล',
+          sub: 'ประกาศภารกิจประจำวันและผู้ชนะ',
+          hex: '#e2be7d',
+          sample: '“กริ๊ง… กริ๊ง… กริ๊ง… ถึงเวลาประกาศภารกิจประจำวันแล้วครับ ผู้ชนะจะได้รับสิทธิพิเศษที่หลายคนอาจต้องอิจฉา”',
+        },
+        {
+          key: 'pink',
+          label: 'สีชมพู',
+          title: 'คืนเลือกคู่',
+          sub: 'Golden Key & The Noël Privé',
+          hex: '#f48fb1',
+          sample: '“คืนนี้บนยอดเขามีวิลล่าเปิดให้เข้าพักเพียงสามหลัง สำหรับคนหกคนเท่านั้นครับ หวังว่าคนที่คุณเขียนชื่อลงไป จะกำลังเขียนชื่อคุณอยู่เหมือนกันนะครับ”',
+        },
+        {
+          key: 'green',
+          label: 'สีเขียว',
+          title: 'ภารกิจสำเร็จ',
+          sub: 'ยืนยันการผ่านเงื่อนไขของบ้านพัก',
+          hex: '#5ec99a',
+          sample: '“กริ๊ง… กริ๊ง… กริ๊ง… ขอแสดงความยินดีครับ ภารกิจรอบนี้เสร็จสมบูรณ์เรียบร้อยแล้ว”',
+        },
+        {
+          key: 'purple',
+          label: 'สีม่วง',
+          title: 'ภารกิจลับ',
+          sub: 'จดหมาย/ของขวัญปริศนาไม่แจ้งล่วงหน้า',
+          hex: '#b388ff',
+          sample: '“ขออภัยที่รบกวนช่วงเวลาอันแสนโรแมนติกครับ แต่ดูเหมือนว่าคืนนี้จะมีใครบางคนกำลังเก็บความลับมากกว่าที่รายการกำหนดไว้เสียอีก…”',
+        },
+        {
+          key: 'red',
+          label: 'สีแดง',
+          title: 'ละเมิดกติกา',
+          sub: 'ประกาศตักเตือนฉุกเฉินทันที',
+          hex: '#ef5350',
+          sample: '“กริ๊ง… กริ๊ง… กริ๊ง… ตรวจพบการละเมิดกติกาเหล็กของ The Noël Ridge ครับ ขอให้ระมัดระวังคำพูดของท่านก่อนจะถูกตัดสิทธิ์”',
+        },
+      ];
+
+      const MR_SNOW_QUOTES = {
+        day1: '“สวัสดีครับ คุณคนแปลกหน้าทั้ง 20 คน ยินดีต้อนรับสู่ The December Effect ผมชื่อมิสเตอร์สโนว์ครับ ตลอด 21 วันนี้ ผมจะเป็นผู้ดูแลพวกคุณเอง ผมรู้ว่าพวกคุณทุกคนเป็นใคร มีอะไรอยู่ในครอบครอง และมีอำนาจมากแค่ไหนในโลกภายนอก แต่เสียใจด้วยนะครับ… ที่นี่สิ่งเหล่านั้นไม่มีความหมาย และกรุณาจำไว้ให้ดี ผมอาจเป็นเพียงตุ๊กตาหิมะตัวเล็ก ๆ แต่ผมเก็บความลับเก่งกว่าพวกคุณบางคนเสียอีก”',
+        villa: '“คืนนี้บนยอดเขามีวิลล่าเปิดให้เข้าพักเพียงสามหลัง สำหรับคนหกคนเท่านั้นครับ หวังว่าคนที่คุณเขียนชื่อลงไป จะกำลังเขียนชื่อคุณอยู่เหมือนกันนะครับ”',
+        mystery: '“ขออภัยที่รบกวนช่วงเวลาอันแสนโรแมนติกครับ แต่ดูเหมือนว่าคืนนี้จะมีใครบางคนกำลังเก็บความลับมากกว่าที่รายการกำหนดไว้เสียอีก…”',
+      };
+
+      const state = {
+        activePage: 'home',
+        activeHeroIndex: 0,
+        activeGuideTab: 'ridge',
+        activeLedKey: 'white',
+        soundEnabled: false,
+      };
+
+      let heroTimer = null;
+      let bellSynth = null;
+
+      function showToast(message, accent = 'gold') {
+        const container = document.getElementById('toastContainer');
+        if (!container) return;
+        const borderClass =
+          accent === 'red' ? 'border-[#f08aa2]/60 bg-velvet-950/95 text-[#fce6eb]' :
+          accent === 'green' ? 'border-[#6ec7aa]/60 bg-midnight-900/95 text-[#dbf7ed]' :
+          'border-gold-200/55 bg-midnight-900/95 text-gold-100';
+
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto rounded-2xl border ${borderClass} backdrop-blur-xl px-4 py-3 text-xs sm:text-sm font-medium shadow-luxury transition-all duration-300 translate-y-2 opacity-0`;
+        toast.textContent = message;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+
+      function copyTextSafe(text) {
+        try {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.opacity = '0';
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand('copy');
+          area.remove();
+          showToast(ok ? `คัดลอกแล้ว: ${text}` : 'ไม่สามารถคัดลอกอัตโนมัติได้', ok ? 'green' : 'red');
+        } catch (err) {
+          showToast('ไม่สามารถคัดลอกอัตโนมัติได้', 'red');
+        }
+      }
+
+      function navigateTo(pageKey) {
+        state.activePage = pageKey;
+
+        document.querySelectorAll('.page-view').forEach((sec) => {
+          const match = sec.getAttribute('data-page') === pageKey;
+          sec.classList.toggle('hidden', !match);
+          if (match) {
+            sec.classList.remove('page-enter');
+            void sec.offsetWidth;
+            sec.classList.add('page-enter');
+          }
+        });
+
+        document.querySelectorAll('.page-nav-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-page-target') === pageKey;
+          btn.className = active
+            ? 'page-nav-btn px-4 py-2 rounded-full transition bg-midnight-950 text-cream-50 font-semibold'
+            : 'page-nav-btn px-4 py-2 rounded-full transition text-[#5d636c] hover:text-midnight-950';
+        });
+
+        document.querySelectorAll('.mobile-page-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-page-target') === pageKey;
+          btn.className = active
+            ? 'mobile-page-btn text-left px-4 py-2.5 rounded-xl transition bg-midnight-950 text-cream-50 font-semibold'
+            : 'mobile-page-btn text-left px-4 py-2.5 rounded-xl transition text-[#3d4249] hover:bg-black/5';
+        });
+
+        const mobileMenu = document.getElementById('mobileMenu');
+        const hamIcon = document.getElementById('hamburgerIcon');
+        const closeIcon = document.getElementById('closeMenuIcon');
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          if (hamIcon) hamIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function initSnowCanvas() {
+        const canvas = document.getElementById('snowCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        let width = 0;
+        let height = 0;
+        let flakes = [];
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function resizeCanvas() {
+          const parent = canvas.parentElement;
+          if (!parent) return;
+          const rect = parent.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          width = Math.max(rect.width, 300);
+          height = Math.max(rect.height, 400);
+          canvas.width = Math.floor(width * dpr);
+          canvas.height = Math.floor(height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          const count = Math.min(68, Math.max(24, Math.floor((width * height) / 18000)));
+          flakes = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 2.1 + 0.8,
+            speedY: Math.random() * 0.55 + 0.2,
+            speedX: (Math.random() - 0.5) * 0.28,
+            alpha: Math.random() * 0.5 + 0.2,
+            sway: Math.random() * Math.PI * 2,
+          }));
+        }
+
+        function drawFrame() {
+          ctx.clearRect(0, 0, width, height);
+          for (const f of flakes) {
+            f.sway += 0.012;
+            f.y += f.speedY;
+            f.x += f.speedX + Math.sin(f.sway) * 0.2;
+            if (f.y > height + 6) {
+              f.y = -6;
+              f.x = Math.random() * width;
+            }
+            if (f.x > width + 8) f.x = -8;
+            if (f.x < -8) f.x = width + 8;
+
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+            ctx.fill();
+          }
+          if (!prefersReduced) {
+            requestAnimationFrame(drawFrame);
+          }
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        drawFrame();
+      }
+
+      function setHeroSlide(index, manual = false) {
+        const len = HERO_SLIDES.length;
+        const safeIdx = ((index % len) + len) % len;
+        state.activeHeroIndex = safeIdx;
+        const slide = HERO_SLIDES[safeIdx];
+
+        document.querySelectorAll('.hero-bg-img').forEach((img) => {
+          const active = img.id === slide.id;
+          img.classList.toggle('opacity-100', active);
+          img.classList.toggle('opacity-0', !active);
+        });
+
+        const thumb = document.getElementById('heroThumbImg');
+        const tag = document.getElementById('heroCardTag');
+        const idx = document.getElementById('heroCardIndex');
+        const title = document.getElementById('heroCardTitle');
+        const desc = document.getElementById('heroCardDesc');
+        if (thumb) thumb.src = slide.img;
+        if (tag) tag.textContent = slide.tag;
+        if (idx) idx.textContent = slide.index;
+        if (title) title.textContent = slide.title;
+        if (desc) desc.textContent = slide.desc;
+
+        if (manual && heroTimer) {
+          clearInterval(heroTimer);
+          startHeroAutoCycle();
+        }
+      }
+
+      function startHeroAutoCycle() {
+        const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+        heroTimer = setInterval(() => {
+          setHeroSlide(state.activeHeroIndex + 1, false);
+        }, 7000);
+      }
+
+      function setGuideTab(tab) {
+        state.activeGuideTab = tab;
+        const ridgePanel = document.getElementById('zoneRidgePanel');
+        const privePanel = document.getElementById('zonePrivePanel');
+        if (ridgePanel && privePanel) {
+          ridgePanel.classList.toggle('hidden', tab !== 'ridge');
+          privePanel.classList.toggle('hidden', tab !== 'prive');
+        }
+        document.querySelectorAll('.guide-tab-btn').forEach((btn) => {
+          const active = btn.getAttribute('data-guide-tab') === tab;
+          btn.className = active
+            ? 'guide-tab-btn shrink-0 px-5 py-2 rounded-full text-xs font-semibold tracking-[0.12em] uppercase transition bg-midnight-950 text-cream-50'
+            : 'guide-tab-btn shrink-0 px-5 py-2 rounded-full text-xs font-semibold tracking-[0.12em] uppercase transition text-[#5d636c] hover:text-midnight-950';
+        });
+      }
+
+      async function playChristmasChime() {
+        if (!state.soundEnabled || typeof Tone === 'undefined') return;
+        try {
+          await Tone.start();
+          if (!bellSynth) {
+            bellSynth = new Tone.PolySynth(Tone.Synth, {
+              oscillator: { type: 'sine' },
+              envelope: { attack: 0.01, decay: 0.55, sustain: 0.05, release: 0.9 },
+            }).toDestination();
+            bellSynth.volume.value = -10;
+          }
+          const now = Tone.now();
+          bellSynth.triggerAttackRelease('E6', '8n', now);
+          bellSynth.triggerAttackRelease('B5', '8n', now + 0.24);
+          bellSynth.triggerAttackRelease('G6', '4n', now + 0.48);
+        } catch (err) {
+          // Ignore blocked audio gracefully
+        }
+      }
+
+      function renderLedButtons() {
+        const grid = document.getElementById('ledButtonsGrid');
+        if (!grid) return;
+        grid.innerHTML = MR_SNOW_LEDS.map((led) => {
+          const active = led.key === state.activeLedKey;
+          return `
+            <button
+              type="button"
+              data-led-key="${led.key}"
+              class="led-btn rounded-xl flex items-center gap-2.5 px-3.5 py-3 border text-left transition ${active ? 'bg-white/12 border-gold-200' : 'bg-white/[0.04] border-white/12 hover:border-white/35'}"
+            >
+              <span class="w-3 h-3 rounded-full shrink-0 border border-black/25" style="background-color: ${led.hex}; box-shadow: 0 0 10px ${led.hex};"></span>
+              <span class="leading-tight min-w-0">
+                <span class="block text-xs font-medium text-white truncate">${led.label}</span>
+                <span class="block text-[10px] text-[#aeb5c0] truncate">${led.title}</span>
+              </span>
+            </button>
+          `;
+        }).join('');
+        grid.querySelectorAll('.led-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setMrSnowLed(btn.getAttribute('data-led-key'), true));
+        });
+      }
+
+      function setMrSnowLed(ledKey, triggerEffects = true) {
+        const led = MR_SNOW_LEDS.find((item) => item.key === ledKey) || MR_SNOW_LEDS[0];
+        state.activeLedKey = led.key;
+
+        const mrSnowPhoto = document.getElementById('mrSnowPhoto');
+        const eyeL = document.getElementById('snowSvgEyeL');
+        const eyeR = document.getElementById('snowSvgEyeR');
+        const baseLed = document.getElementById('snowSvgBaseLed');
+        const floorGlow = document.getElementById('snowBaseFloorGlow');
+        const ambientGlow = document.getElementById('snowAmbientGlow');
+        const pulseRing = document.getElementById('snowLedPulseRing');
+        const statusName = document.getElementById('snowLedStatusName');
+        const statusSub = document.getElementById('snowLedStatusSub');
+        const quoteText = document.getElementById('mrSnowQuoteText');
+
+        if (mrSnowPhoto) {
+          mrSnowPhoto.style.borderColor = led.hex;
+          mrSnowPhoto.style.boxShadow = `0 0 28px -6px ${led.hex}`;
+        }
+        if (eyeL) eyeL.setAttribute('fill', led.hex);
+        if (eyeR) eyeR.setAttribute('fill', led.hex);
+        if (baseLed) baseLed.setAttribute('stroke', led.hex);
+        if (floorGlow) floorGlow.style.backgroundColor = led.hex;
+        if (ambientGlow) ambientGlow.style.backgroundColor = led.hex;
+        if (statusName) statusName.textContent = `ไฟ${led.label} · ${led.title}`;
+        if (statusSub) statusSub.textContent = led.sub;
+
+        if (triggerEffects && quoteText) {
+          quoteText.textContent = led.sample;
+          document.querySelectorAll('.quote-tab-btn').forEach((tab) => {
+            tab.className = 'quote-tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border border-white/15 text-[#c8ced6] hover:border-white/40';
+          });
+        }
+        if (triggerEffects && pulseRing) {
+          pulseRing.style.borderColor = led.hex;
+          pulseRing.classList.remove('snow-ring-active');
+          void pulseRing.offsetWidth;
+          pulseRing.classList.add('snow-ring-active');
+          playChristmasChime();
+        }
+        renderLedButtons();
+      }
+
+      function initApp() {
+        initSnowCanvas();
+        navigateTo('home');
+        setHeroSlide(0, false);
+        startHeroAutoCycle();
+        setGuideTab('ridge');
+        setMrSnowLed('white', false);
+
+        document.querySelectorAll('[data-page-target]').forEach((btn) => {
+          btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-page-target')));
+        });
+
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const hamIcon = document.getElementById('hamburgerIcon');
+        const closeIcon = document.getElementById('closeMenuIcon');
+        if (mobileBtn && mobileMenu) {
+          mobileBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            if (hamIcon) hamIcon.classList.toggle('hidden', !isHidden);
+            if (closeIcon) closeIcon.classList.toggle('hidden', isHidden);
+          });
+        }
+
+        const heroPrevBtn = document.getElementById('heroPrevBtn');
+        const heroNextBtn = document.getElementById('heroNextBtn');
+        if (heroPrevBtn) {
+          heroPrevBtn.addEventListener('click', () => setHeroSlide(state.activeHeroIndex - 1, true));
+        }
+        if (heroNextBtn) {
+          heroNextBtn.addEventListener('click', () => setHeroSlide(state.activeHeroIndex + 1, true));
+        }
+
+        document.querySelectorAll('.guide-tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setGuideTab(btn.getAttribute('data-guide-tab')));
+        });
+
+        const soundBtn = document.getElementById('soundToggleBtn');
+        const soundDot = document.getElementById('soundDot');
+        const soundText = document.getElementById('soundText');
+        if (soundBtn) {
+          soundBtn.addEventListener('click', async () => {
+            state.soundEnabled = !state.soundEnabled;
+            if (soundDot) {
+              soundDot.className = state.soundEnabled ? 'w-2 h-2 rounded-full bg-gold-200 animate-pulse' : 'w-2 h-2 rounded-full bg-white/40';
+            }
+            if (soundText) {
+              soundText.textContent = state.soundEnabled ? 'เสียงกระดิ่งเปิดอยู่' : 'เปิดเสียงกระดิ่ง';
+            }
+            if (state.soundEnabled) {
+              await playChristmasChime();
+              showToast('เปิดเสียงกระดิ่ง Mr. Snow แล้ว', 'gold');
+            }
+          });
+        }
+
+        document.querySelectorAll('.quote-tab-btn').forEach((tab) => {
+          tab.addEventListener('click', () => {
+            const key = tab.getAttribute('data-quote-key');
+            const quoteEl = document.getElementById('mrSnowQuoteText');
+            if (quoteEl && MR_SNOW_QUOTES[key]) quoteEl.textContent = MR_SNOW_QUOTES[key];
+            document.querySelectorAll('.quote-tab-btn').forEach((b) => {
+              const active = b === tab;
+              b.className = active
+                ? 'quote-tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition bg-cream-50 text-midnight-950'
+                : 'quote-tab-btn px-3.5 py-1.5 rounded-full text-xs font-medium transition border border-white/15 text-[#c8ced6] hover:border-white/40';
+            });
+          });
+        });
+
+        const copyBtn = document.getElementById('copyHashtagsBtn');
+        if (copyBtn) {
+          copyBtn.addEventListener('click', () => copyTextSafe('#TheDecemberEffect #เมื่อธันวาพาเรามาพบกัน'));
+        }
+
+        const letterForm = document.getElementById('secretLetterForm');
+        if (letterForm) {
+          letterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const recipientInput = document.getElementById('letterRecipient');
+            const msgInput = document.getElementById('letterMessage');
+            const recipient = (recipientInput.value || '').trim();
+            const msg = (msgInput.value || '').trim();
+            if (!recipient || !msg) {
+              showToast('กรุณากรอกชื่อผู้รับและข้อความก่อนส่งนะคะ', 'red');
+              return;
+            }
+            recipientInput.value = '';
+            msgInput.value = '';
+            showToast(`ปิดผนึกจดหมายลับนิรนามถึง "${recipient}" แล้ว (รอบ 22:00 น.)`, 'gold');
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
